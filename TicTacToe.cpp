@@ -3,10 +3,56 @@
 
 using namespace std;
 
+class Game {
+  private:
+    Board board;
+    int playerOne;
+    int playerTwo;
+  
+  public:
+    Board getBoard(){
+      return board;
+    }
+
+};
+
+
 typedef struct {
   int board[3][3];
   int squaresLeft;
 } Game;
+
+
+class Board {
+  private:
+    int board[3][3];
+    int squaresLeft;
+    std::stack<int> moveHistory; // for LIFO undo/redo operation
+
+  public:
+    bool setSquare(int row, int col, int val){
+      board[row][col] = val;
+      moveHistory.push(row*3 + col);
+      squaresLeft--;
+    }
+
+    void undoMove(){
+      int point = moveHistory.top();
+      moveHistory.pop();
+      int row = point / 3;
+      int col = point % 3;
+      board[row][col] = 0; // reset the square to 0 (no move)
+      squaresLeft++;
+    }
+
+    int getSquaresLeft(){
+      return squaresLeft;
+    }
+    
+};
+
+
+
 
 int getScore(int board[3][3], int player) {
     // Check rows
@@ -46,7 +92,7 @@ int minimax(Game game, bool maximize, int player){
 
   int bestScore;
   if (maximize){
-    bestScore = -100000; // start with a low maximum score
+    bestScore = INT_MIN;
     for (int i = 0; i < 3; i++){
       for (int j = 0; j < 3; j++){
         if (game.board[i][j] == 0){
@@ -59,7 +105,7 @@ int minimax(Game game, bool maximize, int player){
       }
     }
   } else{
-    bestScore = 100000; // start with a high maximum score
+    bestScore = INT_MAX;
     for (int i = 0; i < 3; i++){
       for (int j = 0; j < 3; j++){
         if (game.board[i][j] == 0){
@@ -130,7 +176,7 @@ int main(void){
   int moves = 0;
   int score;
 
-  /*
+  
   while((abs(score = getScore(game.board, 1)) != 10) && moves < 9){
     printBoard(game.board);
     int row, col;
@@ -156,7 +202,7 @@ int main(void){
     moves++;
   }
   printBoard(game.board);
-  */
+  
 
 
 
