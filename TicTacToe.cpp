@@ -114,8 +114,8 @@ class Board {
       if (board[0][0] == player && board[1][1] == player && board[2][2] == player) return 10;
       if (board[0][0] == -player && board[1][1] == -player && board[2][2] == -player) return -10;
       
-      if (board[0][0] == player && board[1][1] == player && board[2][2] == player) return 10;
-      if (board[0][0] == -player && board[1][1] == -player && board[2][2] == -player) return -10;
+      if (board[2][0] == player && board[1][1] == player && board[0][2] == player) return 10;
+      if (board[2][0] == -player && board[1][1] == -player && board[0][2] == -player) return -10;
       
       return 0;
     }
@@ -164,7 +164,6 @@ class Board {
       return bestScore;
     }
 
-    // returns a vector (r,c) that represent the row column of the move that minimizes the maximum score
     std::vector<int> calculateMove(Player player)
     {
       // if player is cross, then they will try to maximize THEIR minimum score
@@ -180,17 +179,8 @@ class Board {
             makeMove(i, j, player.getValue());
             std::vector<int> move = {i, j};
 
-            int score;
-            if (player.getValue() == X){
-              // player will try to maximize their minimum score
-              score = minimax(true, player);
-            } else{
-              // player will try to minimize the best score that you can get
-              score = minimax(false, player);
-            }
-            
-            if (score > bestScore)
-            {
+            int score = minimax(false, player);
+            if (score > bestScore){ 
               bestMove = move;
               bestScore = score;
             }
@@ -309,21 +299,9 @@ class View {
           solicitMove(&player2);
         }
       }
-
-
     }
 
 };
-
-
-
-// human as cross can play as usual
-// robot as cross is trying to MAXIMIZE "their" minimum score, i.e. their score if you play perfectly
-// robot as naught is trying to MINIMIZE "your" maximum score
-
-
-
-
 
 
 int main(void){
