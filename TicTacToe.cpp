@@ -188,8 +188,10 @@ class Board {
           }
         }
       }
-
+      
+      std::cout << std::endl;
       std::cout << "Playing: " << bestMove[0] << ", " << bestMove[1] << " results in " << bestScore << " score." << std::endl;
+      std::cout << std::endl;
 
       return bestMove;
     }
@@ -299,6 +301,11 @@ class View {
           solicitMove(&player2);
         }
       }
+      printBoard();
+      
+
+
+
     }
 
 };
